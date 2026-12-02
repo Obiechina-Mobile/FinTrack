@@ -2,6 +2,44 @@
 
 This is an [Expo](https://expo.dev) project created with [`create-expo-app`](https://www.npmjs.com/package/create-expo-app).
 
+## Supabase setup
+
+1. Create a Supabase project and enable email/password authentication.
+2. Copy `.env.example` to `.env` in the project root.
+3. Set `EXPO_PUBLIC_SUPABASE_URL` to the project URL and
+   `EXPO_PUBLIC_SUPABASE_ANON_KEY` to the project's publishable/anon client key.
+   Never put a Supabase secret or service-role key in the mobile app.
+4. Apply `supabase/migrations/202611300001_financial_records.sql` in the Supabase
+   Dashboard SQL Editor, or link the project with the Supabase CLI and run
+   `supabase db push`. This additive migration creates user-owned transaction,
+   budget, savings-goal and goal-contribution tables, indexes, validation,
+   timestamps and Row Level Security policies. It does not remove existing data.
+5. In Supabase Auth URL configuration, allow the app callback URL
+   `fintrack://auth/callback`. Expo Go creates a development URL instead; add the exact
+   callback URL shown by the app/Expo development session while testing in Expo Go.
+6. Restart Expo after changing `.env`:
+
+   ```bash
+   npx.cmd expo start --clear
+   ```
+
+On iOS and Android, Supabase sessions are persisted with Expo SecureStore. Profile
+details and preferences are stored in the signed-in Supabase Auth user's metadata.
+Email verification and password-reset links require the callback URL to be allowlisted
+in Supabase Auth. A development or production build is recommended for stable
+`fintrack://` email links.
+
+Transactions, budgets, goals and goal contributions are stored in Supabase and are
+restricted by RLS to their owning authenticated user. Dashboard totals and charts are
+computed from those saved records. This app does not connect to banks: records are
+entered by the user, and the dashboard balance is the net of recorded income and
+expenses, not a verified bank balance. The former examples in
+`src/data/sampleData.ts` are not used by the authenticated finance screens.
+
+The finance screens require the migration above and the Supabase environment
+configuration. If the configuration or schema is missing, the app displays the
+database error instead of showing sample finance data or claiming a save succeeded.
+
 ## Get started
 
 1. Install dependencies
