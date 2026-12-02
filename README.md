@@ -103,7 +103,6 @@ GitHub: [Obiechina-Mobile](https://github.com/Obiechina-Mobile)
 **FinTrack – Track smarter. Spend wiser. Stay in control.**
 
 
-
 ## FinTrack App Screenshots
 
 ![FinTrack Screenshot 1](<WhatsApp%20Image%202026-12-01%20at%2012.23.46%20PM.jpeg>)
